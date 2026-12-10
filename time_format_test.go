@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aidenfine/flog/src"
+	"github.com/aidenfine/flog/pkg"
 )
 
 type fixedTimeClock struct {

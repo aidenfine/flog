@@ -5,7 +5,7 @@ import (
 	"slices"
 	"unsafe"
 
-	"github.com/aidenfine/flog/src"
+	"github.com/aidenfine/flog/pkg"
 )
 
 // Field is a named value added to a log entry.

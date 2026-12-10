@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/aidenfine/flog/src"
+	"github.com/aidenfine/flog/pkg"
 )
 
 type Logger struct {
