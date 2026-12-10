@@ -6,7 +6,7 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/aidenfine/flog/src"
+	"github.com/aidenfine/flog/pkg"
 )
 
 func fieldConsole(t *testing.T, field Field) string {
