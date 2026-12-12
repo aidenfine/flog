@@ -19,13 +19,13 @@ type Logger struct {
 	// onFatal    bool
 	name      string
 	config    Config
-	clock     src.Clock
+	clock     pkg.Clock
 	output    io.Writer
 	files     []*os.File
 	mu        sync.Mutex
-	fields    []src.Field
-	writer    src.ConsoleWriter
-	entry     src.Entity
+	fields    []pkg.Field
+	writer    pkg.ConsoleWriter
+	entry     pkg.Entity
 	timestamp time.Time
 	closed    bool
 
@@ -54,7 +54,7 @@ func New(production bool, name string, cfg Config) (*Logger, error) {
 		production: production,
 		name:       name,
 		config:     cfg,
-		clock:      src.SystemClock,
+		clock:      pkg.SystemClock,
 	}
 	outputs := []io.Writer{os.Stderr}
 	for _, path := range cfg.OutputPath {
@@ -117,7 +117,7 @@ func (l *Logger) log(level, msg string, fields ...any) {
 	// clear fields
 	clear(l.fields)
 	l.fields = l.fields[:0]
-	l.entry = src.Entity{}
+	l.entry = pkg.Entity{}
 
 	// is this the best way to do this?
 	if level == "PANIC" {
@@ -153,8 +153,8 @@ func (l *Logger) Close() error {
 	return errors.Join(errs...)
 }
 
-func (l *Logger) check(msg string, level string, fields ...any) *src.Entity {
-	if src.LogLevelToInt[level] < src.LogLevelToInt[l.config.LogLevel] {
+func (l *Logger) check(msg string, level string, fields ...any) *pkg.Entity {
+	if pkg.LogLevelToInt[level] < pkg.LogLevelToInt[l.config.LogLevel] {
 		return nil
 	}
 
@@ -164,8 +164,8 @@ func (l *Logger) check(msg string, level string, fields ...any) *src.Entity {
 		t = &l.timestamp
 	}
 
-	l.fields = src.AppendFields(l.fields[:0], fields...)
-	l.entry = src.Entity{
+	l.fields = pkg.AppendFields(l.fields[:0], fields...)
+	l.entry = pkg.Entity{
 		Msg:        msg,
 		LoggerName: l.name,
 		Time:       t,

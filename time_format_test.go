@@ -9,7 +9,7 @@ import (
 )
 
 type fixedTimeClock struct {
-	src.Clock
+	pkg.Clock
 	now time.Time
 }
 

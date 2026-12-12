@@ -1,4 +1,4 @@
-package src
+package pkg
 
 // map of the level to int by priority
 var LogLevelToInt = map[string]int{
