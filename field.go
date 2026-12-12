@@ -9,15 +9,15 @@ import (
 )
 
 // Field is a named value added to a log entry.
-type Field = src.Field
-type ObjectEncoder = src.ObjectEncoder
-type ArrayEncoder = src.ArrayEncoder
-type ObjectMarshaler = src.ObjectMarshaler
-type ArrayMarshaler = src.ArrayMarshaler
+type Field = pkg.Field
+type ObjectEncoder = pkg.ObjectEncoder
+type ArrayEncoder = pkg.ArrayEncoder
+type ObjectMarshaler = pkg.ObjectMarshaler
+type ArrayMarshaler = pkg.ArrayMarshaler
 
 // Any creates a named field, supporting custom marshalers and arbitrary values.
 func Any(key string, value any) Field {
-	field := src.MakeFields(value)[0]
+	field := pkg.MakeFields(value)[0]
 	field.Key = key
 	return field
 }
@@ -28,7 +28,7 @@ func Any(key string, value any) Field {
 func String(key, value string) Field {
 	return Field{
 		Key:    key,
-		Type:   src.StringType,
+		Type:   pkg.StringType,
 		String: value,
 	}
 }
@@ -42,105 +42,105 @@ func Bool(key string, value bool) Field {
 	}
 	return Field{
 		Key:     key,
-		Type:    src.BoolType,
+		Type:    pkg.BoolType,
 		Integer: v,
 	}
 }
 
 // Constructs a Binary field.
 func Binary(key string, value []byte) Field {
-	return Field{Key: key, Type: src.BinaryType, Any: value}
+	return Field{Key: key, Type: pkg.BinaryType, Any: value}
 }
 
 // Constructs a ByteString field.
 func ByteString(key string, value []byte) Field {
-	return Field{Key: key, Type: src.ByteStringType, Any: value}
+	return Field{Key: key, Type: pkg.ByteStringType, Any: value}
 }
 
 // Construct Int field.
 func Int(key string, value int) Field {
-	return Field{Key: key, Type: src.IntType, Integer: int64(value)}
+	return Field{Key: key, Type: pkg.IntType, Integer: int64(value)}
 }
 
 func Int8(key string, value int8) Field {
-	return Field{Key: key, Type: src.Int8Type, Integer: int64(value)}
+	return Field{Key: key, Type: pkg.Int8Type, Integer: int64(value)}
 }
 
 func Int16(key string, value int16) Field {
-	return Field{Key: key, Type: src.Int16Type, Integer: int64(value)}
+	return Field{Key: key, Type: pkg.Int16Type, Integer: int64(value)}
 }
 
 func Int32(key string, value int32) Field {
-	return Field{Key: key, Type: src.Int32Type, Integer: int64(value)}
+	return Field{Key: key, Type: pkg.Int32Type, Integer: int64(value)}
 }
 
 // Construct Int64 field.
 func Int64(key string, value int64) Field {
-	return Field{Key: key, Type: src.Int64Type, Integer: value}
+	return Field{Key: key, Type: pkg.Int64Type, Integer: value}
 }
 
 // Uint constructors
 func Uint(key string, value uint) Field {
-	return Field{Key: key, Type: src.UintType, Any: value}
+	return Field{Key: key, Type: pkg.UintType, Any: value}
 }
 func Uint8(key string, value uint8) Field {
-	return Field{Key: key, Type: src.Uint8Type, Any: value}
+	return Field{Key: key, Type: pkg.Uint8Type, Any: value}
 }
 
 func Uint16(key string, value uint16) Field {
-	return Field{Key: key, Type: src.Uint16Type, Any: value}
+	return Field{Key: key, Type: pkg.Uint16Type, Any: value}
 }
 
 func Uint32(key string, value uint32) Field {
-	return Field{Key: key, Type: src.Uint32Type, Any: value}
+	return Field{Key: key, Type: pkg.Uint32Type, Any: value}
 }
 
 func Uint64(key string, value uint64) Field {
-	return Field{Key: key, Type: src.Uint64Type, Any: value}
+	return Field{Key: key, Type: pkg.Uint64Type, Any: value}
 }
 
 // Unit16 is retained for compatibility. Use Uint16 instead.
 func Unit16(key string, value uint16) Field { return Uint16(key, value) }
 
 // Null creates an explicitly null field.
-func Null(key string) Field { return Field{Key: key, Type: src.NoneType} }
+func Null(key string) Field { return Field{Key: key, Type: pkg.NoneType} }
 
 // Invalid creates a field that reports an encoding error when written.
-func Invalid(key string, value any) Field { return Field{Key: key, Type: src.Invalidtype, Any: value} }
+func Invalid(key string, value any) Field { return Field{Key: key, Type: pkg.Invalidtype, Any: value} }
 
 // Array accepts a Go array, slice, or custom ArrayMarshaler.
 func Array(key string, value any) Field {
 	if _, ok := value.(ArrayMarshaler); ok {
-		return Field{Key: key, Type: src.ArrayType, Any: value}
+		return Field{Key: key, Type: pkg.ArrayType, Any: value}
 	}
-	return kindField(key, value, src.ArrayType, reflect.Array, reflect.Slice)
+	return kindField(key, value, pkg.ArrayType, reflect.Array, reflect.Slice)
 }
 
 // Object accepts a Go map, struct, or custom ObjectMarshaler.
 func Object(key string, value any) Field {
 	if _, ok := value.(ObjectMarshaler); ok {
-		return Field{Key: key, Type: src.ObjectType, Any: value}
+		return Field{Key: key, Type: pkg.ObjectType, Any: value}
 	}
-	return kindField(key, value, src.ObjectType, reflect.Map, reflect.Struct)
+	return kindField(key, value, pkg.ObjectType, reflect.Map, reflect.Struct)
 }
 
 // Pointer retains a raw Go pointer for reflected encoding.
 func Pointer[T any](key string, value *T) Field {
-	return Field{Key: key, Type: src.PointerType, Any: value}
+	return Field{Key: key, Type: pkg.PointerType, Any: value}
 }
 
 // Chan accepts bidirectional, send-only, and receive-only channels.
-func Chan(key string, value any) Field { return kindField(key, value, src.ChanType, reflect.Chan) }
+func Chan(key string, value any) Field { return kindField(key, value, pkg.ChanType, reflect.Chan) }
 
 // Func accepts functions of any signature.
-func Func(key string, value any) Field { return kindField(key, value, src.FuncType, reflect.Func) }
+func Func(key string, value any) Field { return kindField(key, value, pkg.FuncType, reflect.Func) }
 
 // UnsafePointer creates a field containing a raw unsafe pointer.
 func UnsafePointer(key string, value unsafe.Pointer) Field {
-	return Field{Key: key, Type: src.UnsafePointerType, Any: value}
+	return Field{Key: key, Type: pkg.UnsafePointerType, Any: value}
 }
 
-func kindField(key string, value any, typ src.FieldType, kinds ...reflect.Kind) Field {
+func kindField(key string, value any, typ pkg.FieldType, kinds ...reflect.Kind) Field {
 	if value != nil && slices.Contains(kinds, reflect.TypeOf(value).Kind()) {
 		return Field{Key: key, Type: typ, Any: value}
 	}
@@ -149,22 +149,22 @@ func kindField(key string, value any, typ src.FieldType, kinds ...reflect.Kind) 
 
 // Uintptr creates a named uintptr field.
 func Uintptr(key string, value uintptr) Field {
-	return Field{Key: key, Type: src.UintptrType, Any: value}
+	return Field{Key: key, Type: pkg.UintptrType, Any: value}
 }
 
 // Float32 creates a named float32 field.
 func Float32(key string, value float32) Field {
-	return Field{Key: key, Type: src.Float32Type, Any: value}
+	return Field{Key: key, Type: pkg.Float32Type, Any: value}
 }
 
 // Float64 creates a named float64 field.
 func Float64(key string, value float64) Field {
-	return Field{Key: key, Type: src.Float64Type, Any: value}
+	return Field{Key: key, Type: pkg.Float64Type, Any: value}
 }
 
 // Complex128 creates a named complex128 field.
 func Complex128(key string, value complex128) Field {
-	return Field{Key: key, Type: src.Complex128Type, Any: value}
+	return Field{Key: key, Type: pkg.Complex128Type, Any: value}
 }
 
 // StringPtr logs a snapshot of the ptr value, or null for nil.
