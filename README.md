@@ -18,7 +18,7 @@ logger.Info("new user","user" user.name, "is user active", true).Caller()
 import "github.com/aidenfine/flog"
 
 port := 8080
-logger, err := flog.New(false, "app", flog.Config{ShowTime: true, Separator: "{}"})
+logger, err := flog.New(false, "app", flog.Config{ShowTime: true})
 if err != nil {
     panic(err)
 }
