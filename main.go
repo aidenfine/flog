@@ -32,23 +32,38 @@ type Logger struct {
 	caller bool
 }
 
+// Config defines configuration options to logger
 type Config struct {
-	LogLevel   string // min level at which logs will show.
+	// Level at which logs will show.
+	//
+	// Options are "PANIC", "FATAL", "ERROR", "DEBUG", "INFO" and "WARN".
+	//
+	// For example using log level "FATAL" will show any log level "FATAL" and higher.
+	LogLevel string
+
+	// List of filepaths where logs will be stored.
+	//
+	// Leaving this blank will not output any log files.
 	OutputPath []string
-	Separator  string // lets remove this, we prob dont need it.
+
 	// errorOutputPath []string
 	// stacktrace bool
-	ShowTime     bool
-	TimeEncoding string // Go time layout; empty defaults to time.RFC3339. Used when ShowTime is true.
+
+	// ShowTime allows you to hide or show the time at which a log was created.
+	ShowTime bool
+
+	// Go time layout; empty defaults to time.RFC3339. Used when ShowTime is true.
+	TimeEncoding string
 }
 
 // New creates a logger and opens its output files in append mode.
+//
+// production: bool that sets logger in production mode (currently does nothing)
+//
+// name: loggers can be named, can be useful when you need to quickly see where a log came from (example: user service logger could be named "Users")
+//
+// cfg: config which the logger will be assigned.
 func New(production bool, name string, cfg Config) (*Logger, error) {
-
-	// set default
-	if cfg.Separator == "" {
-		cfg.Separator = "{}"
-	}
 
 	l := &Logger{
 		production: production,
